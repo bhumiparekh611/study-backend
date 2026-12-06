@@ -1,0 +1,6 @@
+venv/
+.env
+study.db
+smoke.db
+__pycache__/
+*.pyc

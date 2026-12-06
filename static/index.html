@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>StudyAI – Smart Study Assistant (connected)</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f5fb;--card:#fff;--ink:#14162b;--mute:#6b7089;--line:#e6e8f2;--brand:#6366f1;--brand2:#a855f7;--soft:#eef0ff;--ok:#10b981;--bad:#ef4444;--shadow:0 8px 30px rgba(60,60,120,.08);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c0d1a;--card:#151729;--ink:#eef0ff;--mute:#9a9fc0;--line:#25283f;--soft:#1e2140;--shadow:0 8px 30px rgba(0,0,0,.35);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0c0d1a;--card:#151729;--ink:#eef0ff;--mute:#9a9fc0;--line:#25283f;--soft:#1e2140;--shadow:0 8px 30px rgba(0,0,0,.35);color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html,body{min-height:100%}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);display:flex;min-height:100vh}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+aside{width:250px;padding:22px 16px;background:var(--card);border-right:1px solid var(--line);position:sticky;top:0;height:100vh;flex-shrink:0;display:flex;flex-direction:column;gap:4px;z-index:20;transition:transform .25s}
+.logo{font-weight:800;font-size:20px;padding:4px 10px 18px;background:linear-gradient(90deg,var(--brand),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:12px;font-size:14px;font-weight:500;color:var(--mute);text-align:left;width:100%;transition:.2s}
+.nav:hover{background:var(--soft);color:var(--ink)}
+.nav.on{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;box-shadow:0 6px 18px rgba(99,102,241,.35)}
+.nav i{font-style:normal;width:22px;text-align:center}
+.nav small{margin-left:auto;font-size:10px;opacity:.6}
+.main{flex:1;min-width:0}
+header{position:sticky;top:0;z-index:15;display:flex;align-items:center;gap:10px;padding:14px 28px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px)}
+header .sp{flex:1}
+.pill{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:13px;font-weight:600}
+.pill b{background:#0ea5e9;color:#fff;border-radius:999px;padding:2px 9px;font-size:12px}
+.ic{width:38px;height:38px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:16px}
+#menu{display:none}
+section{padding:8px 28px 40px;max-width:1100px;margin:0 auto;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+h1{font-size:28px;font-weight:800;letter-spacing:-.02em}
+.sub{color:var(--mute);font-size:14px;margin:4px 0 22px}
+.grid{display:grid;gap:16px}.g4{grid-template-columns:repeat(4,1fr)}.g2{grid-template-columns:1fr 1fr}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow)}
+.card h3{font-size:15px;font-weight:700;margin-bottom:14px}
+.stat .e{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:20px;margin-bottom:14px}
+.stat .v{font-size:26px;font-weight:800}.stat .l{font-size:12px;color:var(--mute);margin-top:2px}
+.hero{background:linear-gradient(135deg,#6366f1,#a855f7 60%,#ec4899);color:#fff;border:0;display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:16px}
+.hero p{opacity:.85;font-size:14px;margin-top:6px;max-width:480px}
+.btn{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;padding:11px 20px;border-radius:12px;font-weight:600;font-size:14px;box-shadow:0 6px 16px rgba(99,102,241,.3);transition:.2s}
+.btn:hover{transform:translateY(-1px)}.btn:disabled{opacity:.4;pointer-events:none}
+.btn.w{background:#fff;color:#4f46e5;box-shadow:none}
+.ghost{padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:13px}
+.drop{border:2px dashed var(--line);border-radius:20px;padding:40px 20px;text-align:center;transition:.2s}
+.drop.hv{border-color:var(--brand);background:var(--soft)}
+textarea,select{width:100%;margin-top:10px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:13px}
+select{width:auto;margin:0}
+.q{margin-bottom:14px}.q p{font-weight:600;font-size:14px;line-height:1.55;margin-bottom:12px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{padding:11px 14px;border-radius:12px;border:1.5px solid var(--line);text-align:left;font-size:13px;font-weight:500;transition:.15s}
+.opt:hover{border-color:var(--brand)}.opt.sel{border-color:var(--brand);background:var(--soft)}.opt.ok{border-color:var(--ok);background:rgba(16,185,129,.15)}.opt.no{border-color:var(--bad);background:rgba(239,68,68,.15)}
+.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.gcard{text-align:center;transition:.2s;cursor:pointer}.gcard:hover{transform:translateY(-4px)}.gcard .em{font-size:44px;margin-bottom:8px}
+.ttt{display:grid;grid-template-columns:repeat(3,84px);gap:10px;justify-content:center}
+.ttt button,.mem button{height:84px;border-radius:16px;background:var(--soft);font-size:34px;font-weight:800;color:var(--brand)}
+.mem{display:grid;grid-template-columns:repeat(4,72px);gap:10px;justify-content:center}.mem button{height:72px;font-size:28px}
+.arena{position:relative;height:300px;border-radius:20px;background:linear-gradient(180deg,#e0f2fe,#bae6fd);overflow:hidden;max-width:520px;margin:auto}
+.bub{position:absolute;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,#38bdf8aa);box-shadow:inset 0 0 12px #fff8;animation:in .3s}
+.orb{width:150px;height:150px;border-radius:50%;margin:30px auto;display:grid;place-items:center;color:#fff;font-weight:600;background:radial-gradient(circle,#34d399,#10b981);transition:transform 4s ease-in-out;box-shadow:0 0 60px #10b98188}
+.lock{text-align:center;padding:50px 20px}.lock .big{font-size:56px;font-weight:800;font-variant-numeric:tabular-nums;margin-top:10px}
+.banner{margin:0 28px 10px;padding:14px 18px;border-radius:16px;background:linear-gradient(135deg,#0ea5e9,#6366f1);color:#fff;display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-weight:600;font-size:14px;animation:in .3s}
+.bar{height:8px;border-radius:9px;background:var(--soft);overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--brand2));border-radius:9px}
+.soon{text-align:center;padding:70px 20px}.soon .em{font-size:50px}
+.tag{font-size:11px;padding:4px 10px;border-radius:99px;background:var(--soft);color:var(--brand);font-weight:600}
+input[type=text],input[type=time],input[type=number],input:not([type]){width:100%;margin:0 0 8px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:13px}
+.chip{padding:8px 16px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:13px;transition:.15s}.chip.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.item{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.chk{width:24px;height:24px;border-radius:8px;border:2px solid var(--line);font-size:13px;color:#fff;flex-shrink:0}.chk.on{background:var(--ok);border-color:var(--ok)}
+.fc{perspective:900px;max-width:480px;margin:0 auto 18px;height:220px;cursor:pointer}.fi{position:relative;height:100%;transition:transform .6s;transform-style:preserve-3d}.fi.fp{transform:rotateY(180deg)}.ff{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;font-size:20px;font-weight:700;border-radius:22px;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;box-shadow:var(--shadow)}.ff.bk{transform:rotateY(180deg);background:linear-gradient(135deg,#0ea5e9,#10b981)}
+.msg{max-width:80%;padding:10px 14px;border-radius:16px;font-size:14px;line-height:1.5;margin:8px 0;animation:in .25s}.msg.u{margin-left:auto;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff}.msg.b{background:var(--soft)}
+.fm{font-family:ui-monospace,monospace;font-size:18px;font-weight:700;color:var(--brand);margin:8px 0}
+#auth{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:linear-gradient(135deg,#6366f1,#a855f7 60%,#ec4899);padding:20px;overflow:auto}#auth[hidden]{display:none}
+.acard{background:var(--card);border-radius:24px;padding:30px;width:100%;max-width:400px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.acard input{width:100%;margin:0 0 10px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:14px}
+.mecard{padding:12px;border-radius:14px;background:var(--soft);display:flex;flex-direction:column;gap:6px;font-size:13px}.mecard small{color:var(--mute)}
+.badge{width:120px;padding:14px 10px;border-radius:16px;background:var(--soft);text-align:center;display:flex;flex-direction:column;gap:2px;font-size:13px}.badge span{font-size:28px}.badge small{color:var(--mute);font-size:11px}.badge.lock{opacity:.35;filter:grayscale(1)}
+@media(max-width:560px){#xp{display:none}}
+@media(max-width:900px){.g4{grid-template-columns:1fr 1fr}.g2{grid-template-columns:1fr}}
+@media(max-width:760px){aside{position:fixed;transform:translateX(-100%)}aside.open{transform:none;box-shadow:0 0 0 100vmax rgba(0,0,0,.4)}#menu{display:block}header,section{padding-left:16px;padding-right:16px}.banner{margin:0 16px 10px}.opts{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="auth" hidden></div><aside id="side"><div class="logo">🎓 StudyAI</div><div id="nav" style="display:flex;flex-direction:column;gap:4px"></div><div id="me" style="margin-top:auto"></div></aside>
+<div class="main">
+<header><button class="ic" id="menu">☰</button><button class="ic" id="bk" title="Back" hidden>←</button><div class="sp"></div><div class="pill" id="xp"></div><div class="pill">💧 <span id="wc"></span> glasses <b id="wd" role="button">+1</b></div><button class="ic" id="so" title="Sign out">🚪</button><button class="ic" id="th" title="Toggle theme">🌙</button></header>
+<div id="ban"></div>
+<section id="view"></section>
+</div>
+<script>
+const $=s=>document.querySelector(s),today=()=>new Date().toDateString(),esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const rd=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}},U0=rd('sa_user',null),CUR=U0?String(U0.id):'',USER=U0||{name:'Student',id:'guest',email:''},USERS=U0?{[CUR]:U0}:{},KEY='sa_data_'+(CUR||'guest'),API=location.protocol==='file:'?'http://127.0.0.1:8000':'';
+let S=rd(KEY,{});
+S.water=S.water||{day:today(),count:0,last:Date.now()};S.game=S.game||{used:0,until:0};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const LIMIT=300,LOCK=3600000,HOUR=3600000,fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0');
+const NAV=[['overview','🏠','Overview'],['quiz','🧠','PDF Daily Quiz'],['games','🎮','Stress Buster'],['timetable','📅','Study Timetable'],['subjects','📚','My Subjects'],['flash','🗂️','Flashcards'],['formula','∑','Formula Library'],['focus','⏱️','Focus Timer'],['ai','💬','AI Assistant'],['pdfs','📄','PDF Library',1],['analytics','📊','Analytics',1]];
+// auth: talks to the FastAPI backend
+async function api(path,o={}){const t=localStorage.getItem('sa_token'),h={};if(o.json)h['Content-Type']='application/json';if(t)h.Authorization='Bearer '+t;
+ let r;try{r=await fetch(API+path,{method:o.method||'GET',headers:{...h,...(o.headers||{})},body:o.json?JSON.stringify(o.json):o.body})}catch(e){throw new Error('Cannot reach the server. Is the backend running?')}
+ if(r.status===401&&t){signOut();throw new Error('Session expired. Please sign in again.')}
+ if(!r.ok){let d='Request failed ('+r.status+')';try{const j=await r.json();d=typeof j.detail==='string'?j.detail:Array.isArray(j.detail)?j.detail.map(x=>x.msg).join('; '):d}catch(e){}throw new Error(d)}
+ return r.status===204?null:r.json()}
+let mode='in';
+function authUI(){const a=$('#auth');a.hidden=false;const up=mode==='up';
+a.innerHTML=`<div class="acard"><div class="logo" style="padding:0 0 6px;font-size:26px">🎓 StudyAI</div><p class="sub" style="margin:0 0 14px">${up?'Create your account. Your email is your unique login ID.':'Welcome back! Sign in to continue.'}</p>${location.protocol==='file:'?'<p style="font-size:12px;background:var(--soft);padding:10px;border-radius:10px;margin-bottom:12px">Tip: open <b>http://127.0.0.1:8000/app/</b> (with the backend running) instead of double-clicking this file.</p>':''}<div class="row" style="margin-bottom:14px"><button class="chip ${!up?'on':''}" data-am="in">Sign in</button><button class="chip ${up?'on':''}" data-am="up">Create account</button></div>${up?'<input id="an" placeholder="Your name"><select id="ag" style="width:100%;margin:0 0 10px;padding:12px"><option value="">Choose your class</option>'+[1,2,3,4,5,6,7,8,9,10,11,12].map(n=>`<option value="${n}">Class ${n}</option>`).join('')+'</select>':''}<input id="au" type="email" placeholder="Email (your unique ID)" autocomplete="username"><input id="ap" type="password" placeholder="Password (min 8 characters)" autocomplete="current-password">${up?'<p style="font-size:12px;color:var(--mute);margin:0 0 8px">Students up to class 10 need a parent or guardian&#39;s permission. This protects your study data.</p><input id="agd" type="email" placeholder="Parent/guardian email (required up to class 10)"><label style="font-size:12px;display:flex;align-items:flex-start;gap:8px;margin-bottom:10px"><input id="ac" type="checkbox" style="width:auto;margin:3px 0 0"> A parent or guardian allows me to use this app and store my study data.</label>':''}<p id="ae" style="color:var(--bad);font-size:13px;min-height:18px"></p><button class="btn" id="ago" style="width:100%">${up?'Create account':'Sign in'}</button></div>`;
+ document.querySelectorAll('[data-am]').forEach(b=>b.onclick=()=>{mode=b.dataset.am;authUI()});
+ const run=async()=>{const e=$('#ae'),email=$('#au').value.trim().toLowerCase(),pw=$('#ap').value;e.textContent='';
+  if(!/^\S+@\S+\.\S+$/.test(email))return e.textContent='Enter a valid email (it is your unique login ID)';
+  if(pw.length<8)return e.textContent='Password must be at least 8 characters';
+  if(up&&!$('#an').value.trim())return e.textContent='Please enter your name';
+  if(up&&!$('#ag').value)return e.textContent='Please choose your class';
+  if(up&&+$('#ag').value<=10){const g0=$('#agd').value.trim().toLowerCase();if(!g0)return e.textContent='A parent or guardian email is required up to class 10';if(g0===email)return e.textContent='The guardian email must be different from yours';if(!$('#ac').checked)return e.textContent='Please tick the parent/guardian consent box'}
+  $('#ago').disabled=true;try{localStorage.removeItem('sa_token');let tok;
+   if(up){const g=$('#ag').value,gd=$('#agd').value.trim();tok=await api('/auth/register',{method:'POST',json:{email,name:$('#an').value.trim(),password:pw,grade:g?+g:null,guardian_email:gd||null,consent:$('#ac').checked}})}
+   else tok=await api('/auth/login',{method:'POST',body:new URLSearchParams({username:email,password:pw}),headers:{'Content-Type':'application/x-www-form-urlencoded'}});
+   localStorage.setItem('sa_token',tok.access_token);localStorage.setItem('sa_user',JSON.stringify(await api('/auth/me')));location.reload()
+  }catch(x){e.textContent=x.message;$('#ago').disabled=false}};
+ $('#ago').onclick=run;$('#ap').onkeydown=e=>{if(e.key==='Enter')run()}}
+try{if(!CUR||!localStorage.getItem('sa_token'))authUI()}catch(e){authUI()}
+// xp, streak, back, sign out
+let hist=[],goBack=false;
+const lvl=()=>Math.floor((S.xp||0)/100)+1,streak=()=>{const a=new Set(S.act||[]);let n=0,d=new Date();if(!a.has(d.toDateString()))d.setDate(d.getDate()-1);while(a.has(d.toDateString())){n++;d.setDate(d.getDate()-1)}return n};
+function addXP(n){S.xp=(S.xp||0)+n;S.act=S.act||[];if(!S.act.includes(today()))S.act.push(today());save();ui2()}
+const signOut=()=>{try{['sa_token','sa_user','sa_cur'].forEach(k=>localStorage.removeItem(k))}catch(e){}location.reload()};
+function ui2(){$('#xp').textContent='⭐ '+(S.xp||0)+' XP · Lvl '+lvl();$('#me').innerHTML=CUR&&USERS[CUR]?`<div class="mecard"><b>${esc(USER.name)}</b><small>${esc(USER.email||'')}</small><button class="ghost" id="so2">🚪 Sign out</button></div>`:'';const b=$('#so2');if(b)b.onclick=signOut}
+const statCards=()=>{const dn=S.tt.filter(x=>x.x).length,kn=S.fc.filter(x=>x[2]==='k').length;return [['⭐',(S.xp||0)+' XP','Level '+lvl(),'#e0e7ff'],['✅',dn+' / '+S.tt.length,'Study sessions done','#d1fae5'],['🔥',streak()+' days','Learning streak','#ffedd5'],['🧠',kn+' / '+S.fc.length,'Flashcards mastered','#fce7f3']]};
+const badges=()=>{const kn=S.fc.filter(x=>x[2]==='k').length,x=S.xp||0;return [['🚀','First steps','Earn 10 XP',x>=10],['🔥','On fire','3-day streak',streak()>=3],['💧','Hydrated','8 glasses today',wcount()>=8],['🧠','Card master','Master 5 cards',kn>=5],['🏆','Level 3','Reach 200 XP',x>=200]]};
+$('#so').onclick=signOut;$('#bk').onclick=()=>{goBack=true;location.hash=hist.pop()||'overview'};
+// theme
+function theme(t){if(t){S.theme=t;save()}const d=S.theme?S.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;document.documentElement.dataset.theme=d?'dark':'light';$('#th').textContent=d?'☀️':'🌙'}
+$('#th').onclick=()=>theme(document.documentElement.dataset.theme==='dark'?'light':'dark');theme();
+$('#menu').onclick=()=>$('#side').classList.toggle('open');
+// water
+const wcount=()=>S.water.day===today()?S.water.count:0;
+function wui(){$('#wc').textContent=wcount()}
+function drink(){S.water={day:today(),count:wcount()+1,last:Date.now()};save();addXP(1);api('/progress/water',{method:'POST'}).catch(()=>{});$('#ban').innerHTML='';wui();if(cur==='overview')go()}
+$('#wd').onclick=drink;
+function remind(){$('#ban').innerHTML='<div class="banner">💧 <span style="flex:1">Time for water! It has been an hour.</span><button class="btn w" id="en">Enable browser alerts</button><button class="btn w" id="dr">I drank a glass</button></div>';$('#dr').onclick=drink;$('#en').onclick=()=>window.Notification&&Notification.requestPermission();
+ try{if(window.Notification&&Notification.permission==='granted')new Notification('Time for water 💧',{body:'Drink a glass and rest your eyes.'})}catch(e){}}
+setInterval(()=>{if(Date.now()-S.water.last>=HOUR){S.water.last=Date.now();save();remind()}},30000);
+// charts
+const bars=(d,max)=>`<svg viewBox="0 0 ${d.length*60} 190" width="100%"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6366f1"/><stop offset="1" stop-color="#a855f7"/></linearGradient></defs>${d.map((x,i)=>{const h=x[1]/max*140;return`<rect x="${i*60+12}" y="${160-h}" width="36" height="${h}" rx="10" fill="url(#g)"/><text x="${i*60+30}" y="182" text-anchor="middle" font-size="11" fill="var(--mute)">${x[0]}</text><text x="${i*60+30}" y="${152-h}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">${x[1]}</text>`}).join('')}</svg>`;
+function area(d){const W=420,H=160,m=Math.max(...d.map(x=>x[1])),p=d.map((x,i)=>[20+i*(W-40)/(d.length-1),H-20-x[1]/m*(H-50)]),l=p.map(q=>q.join(',')).join(' ');
+return`<svg viewBox="0 0 ${W} ${H+24}" width="100%"><defs><linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6366f1" stop-opacity=".35"/><stop offset="1" stop-color="#6366f1" stop-opacity="0"/></linearGradient></defs><polygon points="${p[0][0]},${H-20} ${l} ${p.at(-1)[0]},${H-20}" fill="url(#a)"/><polyline points="${l}" fill="none" stroke="#6366f1" stroke-width="3" stroke-linejoin="round"/>${p.map((q,i)=>`<circle cx="${q[0]}" cy="${q[1]}" r="4.5" fill="#fff" stroke="#6366f1" stroke-width="2.5"/><text x="${q[0]}" y="${H+10}" text-anchor="middle" font-size="11" fill="var(--mute)">${d[i][0]}</text>`).join('')}</svg>`}
+// views
+let cur='',clean=[],qa={ans:{},done:false,day:null},active=null,tick=0;
+const V={};
+V.overview=()=>{const h=new Date().getHours(),g=h<12?'Good morning':h<17?'Good afternoon':'Good evening',w=wcount();
+const st=[['⏱️','21.5 h','Study hours this week','#e0e7ff'],['✅','14 / 18','Sessions completed','#d1fae5'],['🔥','6 days','Learning streak','#ffedd5'],['🎯','72%','Weekly target','#fce7f3']];
+return`<h1>${g}, ${esc(USER.name)} 👋</h1><p class="sub">Demo data. Real tracking arrives with the backend.</p>
+<div class="card hero"><div style="flex:1"><h2 style="font-size:22px">Today's plan</h2><p>Take your PDF daily quiz, then reward yourself with a 5-minute break in the Stress Buster zone.</p></div><button class="btn w" onclick="location.hash='quiz'">Start daily quiz →</button></div>
+<div class="grid g4">${statCards().map(s=>`<div class="card stat"><div class="e" style="background:${s[3]}">${s[0]}</div><div class="v">${s[1]}</div><div class="l">${s[2]}</div></div>`).join('')}</div>
+<div class="card" style="margin-top:16px"><h3>🏅 Achievements</h3><div class="row">${badges().map(b=>`<div class="badge ${b[3]?'':'lock'}"><span>${b[0]}</span><b>${b[1]}</b><small>${b[2]}</small></div>`).join('')}</div></div>
+<div class="grid g2" style="margin-top:16px"><div class="card"><h3>Daily study hours (demo data)</h3>${area([['Mon',2.5],['Tue',3],['Wed',1.5],['Thu',4],['Fri',3.5],['Sat',5],['Sun',2]])}</div>
+<div class="card"><h3>Subject performance (%)</h3>${bars([['Maths',82],['Phys',68],['Chem',74],['CS',91],['Stats',59]],100)}</div></div>
+<div class="grid g2" style="margin-top:16px"><div class="card"><h3>💧 Hydration today</h3><div class="v" style="font-size:26px;font-weight:800">${w} / 8 glasses</div><div class="bar"><i style="width:${Math.min(100,w/8*100)}%"></i></div><p class="sub" style="margin:10px 0 0">Reminder every hour while this tab is open.</p></div>
+<div class="card"><h3>✨ AI recommendation <span class="tag">demo</span></h3><p style="font-size:14px;line-height:1.6;color:var(--mute)">Stats is your weakest subject at 59%. Revise it for 30 minutes today and attempt the daily quiz.</p></div></div>`};
+// quiz (connected to the backend)
+const shuf=a=>[...a].sort(()=>Math.random()-.5);
+let QZ={docs:null,doc:null,quizzes:null,quiz:null,ans:{},res:null,msg:'',busy:false,count:20,diff:'medium'};
+async function qLoad(){try{QZ.docs=await api('/documents')}catch(e){QZ.docs=[];QZ.msg=e.message}if(cur==='quiz')go()}
+async function qDoc(d){QZ.doc=d;QZ.count=d.suggested_questions;QZ.quizzes=null;QZ.msg='';go();try{QZ.quizzes=await api('/quiz?doc_id='+d.id)}catch(e){QZ.quizzes=[];QZ.msg=e.message}go()}
+async function qOpen(id,daily){QZ.msg='';try{QZ.quiz=await api('/quiz/'+id+(daily?'/daily':''));QZ.ans={};QZ.res=null}catch(e){QZ.msg=e.message}go()}
+async function qGen(){QZ.busy=true;QZ.msg='';go();try{const q=await api('/quiz/generate/'+QZ.doc.id,{method:'POST',json:{count:QZ.count,difficulty:QZ.diff}});QZ.quizzes=await api('/quiz?doc_id='+QZ.doc.id);await qOpen(q.quiz_id,false)}catch(e){QZ.msg=e.message}QZ.busy=false;go()}
+async function qUp(f){if(!f||(f.type!=='application/pdf'&&!/\.pdf$/i.test(f.name))){QZ.msg='Please choose a PDF file.';return go()}QZ.busy=true;QZ.msg='';go();try{const fd=new FormData();fd.append('file',f);fd.append('subject','');const d=await api('/documents',{method:'POST',body:fd});QZ.docs=[d,...QZ.docs];await qDoc(d)}catch(e){QZ.msg=e.message}QZ.busy=false;go()}
+async function qSubmit(){try{QZ.res=await api('/quiz/'+QZ.quiz.quiz_id+'/submit',{method:'POST',json:{answers:QZ.ans}});addXP(QZ.res.score*2)}catch(e){QZ.msg=e.message}go()}
+V.quiz=()=>{const msg=QZ.msg?`<p style="color:var(--bad);font-size:13px;margin:0 0 14px">${esc(QZ.msg)}</p>`:'',busy=QZ.busy?'<p class="sub">Working… AI quizzes can take up to a minute.</p>':'';
+ if(QZ.docs===null)return'<h1>PDF Quiz</h1><p class="sub">Loading your PDFs…</p>';
+ if(QZ.quiz){const q=QZ.quiz,R=QZ.res,rm=R?Object.fromEntries(R.results.map(r=>[r.index,r])):{},all=q.questions.every(x=>QZ.ans[x.index]);
+  return`<div class="row"><div style="flex:1"><h1>Quiz</h1><p class="sub" style="margin-bottom:0">${q.questions.length} questions · <span class="tag">${esc(q.label)}</span></p></div><button class="ghost" id="qb">← Back</button></div><div style="height:18px"></div>${msg}
+${q.questions.map((x,n)=>`<div class="card q"><p>${n+1}. ${esc(x.q)}</p><div class="opts">${x.options.map(o=>{const r=rm[x.index],c=r?(o===r.answer?'ok':QZ.ans[x.index]===o?'no':''):QZ.ans[x.index]===o?'sel':'';return`<button class="opt ${c}" data-qo="${esc(o)}" data-qi="${x.index}">${esc(o)}</button>`}).join('')}</div>${rm[x.index]&&rm[x.index].explanation?`<p class="sub" style="margin:10px 0 0">💡 ${esc(rm[x.index].explanation)}</p>`:''}</div>`).join('')}
+${R?`<div class="card hero" style="justify-content:center"><h2>Score: ${R.score} / ${R.total} (${R.percent}%) 🎉</h2></div>`:`<button class="btn" id="qs" style="width:100%" ${all?'':'disabled'}>Submit quiz</button>`}`}
+ if(QZ.doc){const d=QZ.doc;return`<div class="row"><div style="flex:1"><h1>${esc(d.filename)}</h1><p class="sub" style="margin-bottom:0">${d.words} words · suggested ${d.suggested_questions} questions</p></div><button class="ghost" id="qbd">← PDFs</button></div><div style="height:18px"></div>${msg}${busy}
+<div class="card"><h3>Create a new quiz (10 to 50 questions)</h3><div class="row"><b id="qcv" style="font-size:22px;width:36px">${QZ.count}</b><input id="qc" type="range" min="10" max="50" value="${QZ.count}" style="flex:1;padding:0;border:0;background:none"><select id="qd">${['easy','medium','hard'].map(x=>`<option ${x===QZ.diff?'selected':''}>${x}</option>`).join('')}</select></div><button class="btn" id="qg" style="margin-top:14px;width:100%" ${QZ.busy?'disabled':''}>Generate quiz</button></div>
+<div class="card" style="margin-top:16px"><h3>Your quizzes</h3>${QZ.quizzes===null?'<p class="sub">Loading…</p>':QZ.quizzes.length?QZ.quizzes.map(z=>`<div class="item"><span style="flex:1"><b>${z.count} questions</b> · ${esc(z.difficulty)} <span class="tag">${esc(z.label)}</span></span><button class="ghost" data-qq="${z.quiz_id}" data-dy="1">Today's 10</button><button class="ghost" data-qq="${z.quiz_id}" data-dy="0">All</button></div>`).join(''):'<p class="sub">No quizzes yet. Generate one above.</p>'}</div>`}
+ return`<h1>PDF Quiz</h1><p class="sub">Upload a PDF and get a quiz of 10 to 50 questions. Your PDF is processed by your own backend.</p>${msg}${busy}
+<div class="card"><div class="drop" id="qdz"><div style="font-size:44px">📄</div><p style="margin:10px 0 16px;font-weight:600">Drag and drop your PDF here</p><button class="btn" id="qp">Choose PDF</button><input type="file" id="qf" accept="application/pdf" hidden></div></div>
+${QZ.docs.length?`<div class="card" style="margin-top:16px"><h3>Your PDFs</h3>${QZ.docs.map(d=>`<div class="item"><span style="flex:1;cursor:pointer" data-qd="${d.id}"><b>${esc(d.filename)}</b><br><small style="color:var(--mute)">${d.words} words · suggested ${d.suggested_questions} questions</small></span><button class="ghost" data-qd="${d.id}">Open</button><button data-qx="${d.id}" title="Delete">🗑️</button></div>`).join('')}</div>`:''}`};
+function bindQuiz(){if(QZ.docs===null){qLoad();return}
+ const on=(s,f)=>document.querySelectorAll(s).forEach(f);
+ if(QZ.quiz){on('[data-qo]',b=>b.onclick=()=>{if(QZ.res)return;QZ.ans[b.dataset.qi]=b.dataset.qo;go()});const s=$('#qs');if(s)s.onclick=qSubmit;$('#qb').onclick=()=>{QZ.quiz=null;QZ.res=null;go()};return}
+ if(QZ.doc){$('#qbd').onclick=()=>{QZ.doc=null;QZ.msg='';go()};$('#qc').oninput=e=>{QZ.count=+e.target.value;$('#qcv').textContent=QZ.count};$('#qd').onchange=e=>{QZ.diff=e.target.value};$('#qg').onclick=qGen;on('[data-qq]',b=>b.onclick=()=>qOpen(b.dataset.qq,b.dataset.dy==='1'));return}
+ const f=$('#qf'),dz=$('#qdz');$('#qp').onclick=()=>f.click();f.onchange=()=>qUp(f.files[0]);dz.ondragover=e=>{e.preventDefault();dz.classList.add('hv')};dz.ondragleave=()=>dz.classList.remove('hv');dz.ondrop=e=>{e.preventDefault();qUp(e.dataTransfer.files[0])};
+ on('[data-qd]',b=>b.onclick=()=>qDoc(QZ.docs.find(d=>d.id==b.dataset.qd)));
+ on('[data-qx]',b=>b.onclick=async()=>{try{await api('/documents/'+b.dataset.qx,{method:'DELETE'});QZ.docs=QZ.docs.filter(d=>d.id!=b.dataset.qx)}catch(e){QZ.msg=e.message}go()})}
+// game lock: the server is the judge, so clearing browser data cannot cheat it
+let gSync=0;
+function applyGame(r){S.game={used:300-r.seconds_left,until:r.locked?Date.now()+r.unlock_in*1000:0};save()}
+async function syncGame(){if(Date.now()-gSync<8000||!CUR)return;gSync=Date.now();try{applyGame(await api('/games/state'));if(cur==='games')go()}catch(e){}}
+setInterval(async()=>{if(cur!=='games'||!active||document.hidden||locked()||!CUR)return;try{const r=await api('/games/tick',{method:'POST',json:{seconds:5}});applyGame(r);if(r.locked){active=null;go()}}catch(e){}},5000);
+// games
+const GAMES=[['xo','❌⭕','Tic-Tac-Toe'],['mem','🧠','Memory Match'],['bub','🫧','Bubble Pop'],['br','🌿','Breathing Pad']];
+const locked=()=>S.game.until>Date.now();
+V.games=()=>{if(locked())return`<div class="card lock"><div style="font-size:50px">🔒</div><h1 style="font-size:24px;margin-top:8px">Stress Buster is locked</h1><p class="sub">You used your 5 minutes. Back to studying! Unlocks in</p><div class="big" id="lt">${fmt((S.game.until-Date.now())/1000)}</div></div>`;
+return`<div class="row"><div style="flex:1"><h1>Stress Buster Zone</h1><p class="sub" style="margin-bottom:0">Timer runs only while a game is open. At zero the zone locks for 1 hour.</p></div><div class="pill">⏳ <span id="gt">${fmt(LIMIT-S.game.used)}</span> left</div></div><div style="height:20px"></div>
+${active?`<div class="card"><div id="stage"></div><div style="text-align:center;margin-top:18px"><button class="ghost" id="back">← Pause and back to games</button></div></div>`:`<div class="grid g4" style="grid-template-columns:repeat(2,1fr)">${GAMES.map(g=>`<div class="card gcard" data-g="${g[0]}"><div class="em">${g[1]}</div><b>${g[2]}</b></div>`).join('')}</div>`}`};
+function bindGames(){document.querySelectorAll('[data-g]').forEach(c=>c.onclick=()=>{active=c.dataset.g;go()});const b=$('#back');if(b)b.onclick=()=>{active=null;go()};if(active&&$('#stage'))G[active]($('#stage'))}
+const L=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]],win=b=>{for(const[a,c,d]of L)if(b[a]&&b[a]===b[c]&&b[a]===b[d])return b[a]},fm=(b,p)=>{for(const l of L){const v=l.map(i=>b[i]);if(v.filter(x=>x===p).length===2&&v.includes(null))return l[v.indexOf(null)]}return-1};
+const G={xo(el){let b=Array(9).fill(null);const r=()=>{const w=win(b);el.innerHTML=`<div class="ttt">${b.map((v,i)=>`<button data-i="${i}">${v||''}</button>`).join('')}</div><p style="text-align:center;margin:14px 0;font-weight:600">${w?(w==='X'?'You win! 🎉':'Computer wins'):b.every(Boolean)?"It's a draw":'You are X. Your move.'}</p><div style="text-align:center"><button class="ghost" id="rs">Restart</button></div>`;
+ el.querySelectorAll('[data-i]').forEach(x=>x.onclick=()=>{const i=+x.dataset.i;if(b[i]||win(b))return;b[i]='X';if(!win(b)&&b.includes(null)){let m=fm(b,'O');if(m<0)m=fm(b,'X');if(m<0)m=b[4]?b.findIndex(v=>!v):4;b[m]='O'}r()});el.querySelector('#rs').onclick=()=>{b=Array(9).fill(null);r()}};r()},
+mem(el){const E=['🍎','🚀','🎧','🌵','🐙','⚽','🎲','🌈'];let c,o,m,mv;const init=()=>{c=shuf([...E,...E]);o=[];m=[];mv=0};init();
+ const r=()=>{el.innerHTML=`<div class="mem">${c.map((e,i)=>`<button data-i="${i}">${o.includes(i)||m.includes(i)?e:'❓'}</button>`).join('')}</div><p style="text-align:center;margin:14px 0;font-weight:600">${m.length===16?'Done in '+mv+' moves! 🎉':'Moves: '+mv}</p><div style="text-align:center"><button class="ghost" id="rs">Restart</button></div>`;
+ el.querySelectorAll('[data-i]').forEach(x=>x.onclick=()=>{const i=+x.dataset.i;if(o.length===2||o.includes(i)||m.includes(i))return;o.push(i);if(o.length===2){mv++;if(c[o[0]]===c[o[1]]){m.push(...o);o=[]}else setTimeout(()=>{o=[];if(el.isConnected)r()},700)}r()});el.querySelector('#rs').onclick=()=>{init();r()}};r()},
+bub(el){let n=0;el.innerHTML='<div class="arena" id="ar"></div><p style="text-align:center;margin-top:14px;font-weight:600">Popped: <span id="pc">0</span></p>';const ar=$('#ar');
+ const id=setInterval(()=>{if(ar.children.length>=12)return;const s=36+Math.random()*30,b=document.createElement('div');b.className='bub';b.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*(100-12)}%;top:${Math.random()*78}%;cursor:pointer`;b.onclick=()=>{b.remove();$('#pc').textContent=++n};ar.appendChild(b)},650);clean.push(()=>clearInterval(id))},
+br(el){const P=[['Breathe in…',1.3],['Hold…',1.3],['Breathe out…',.8],['Hold…',.8]];let p=0;el.innerHTML='<div class="orb" id="ob"></div><p style="text-align:center;color:var(--mute);font-size:13px">Follow the circle. Four seconds per step.</p>';const ob=$('#ob'),st=()=>{ob.textContent=P[p][0];ob.style.transform=`scale(${P[p][1]})`};setTimeout(st,50);const id=setInterval(()=>{p=(p+1)%4;st()},4000);clean.push(()=>clearInterval(id))}};
+setInterval(()=>{if(cur!=='games')return;if(locked()){const t=$('#lt');if(t)t.textContent=fmt((S.game.until-Date.now())/1000);else go();return}
+ if(S.game.until){S.game={used:0,until:0};save();go();return}
+ if(!active||document.hidden)return;S.game.used++;if(S.game.used>=LIMIT){S.game={used:0,until:Date.now()+LOCK};active=null;save();go();return}save();const t=$('#gt');if(t)t.textContent=fmt(LIMIT-S.game.used)},1000);
+const B={},DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],col=s=>`hsl(${[...s].reduce((a,c)=>a+c.charCodeAt(0)*7,0)%360} 70% 55%)`,$$=(s,f)=>document.querySelectorAll(s).forEach(f);
+// timetable
+S.tt=S.tt||[{id:1,d:0,t:'09:00',s:'Maths',x:0},{id:2,d:0,t:'11:00',s:'Physics',x:1},{id:3,d:2,t:'16:00',s:'Chemistry',x:0}];let td=(new Date().getDay()+6)%7;
+V.timetable=()=>{const l=S.tt.filter(x=>x.d===td).sort((a,b)=>a.t<b.t?-1:1),dn=l.filter(x=>x.x).length;
+return`<h1>Study Timetable</h1><p class="sub">Plan each day, tick sessions off, track progress.</p><div class="row" style="margin-bottom:16px">${DAYS.map((d,i)=>`<button class="chip ${i===td?'on':''}" data-d="${i}">${d}</button>`).join('')}</div>
+<div class="grid g2"><div class="card"><h3>Add session</h3><input id="ts" placeholder="Subject e.g. Maths"><input id="tt" type="time" value="10:00"><button class="btn" id="ta" style="width:100%">+ Add to ${DAYS[td]}</button></div>
+<div class="card"><h3>${DAYS[td]} progress: ${dn}/${l.length}</h3><div class="bar" style="margin-bottom:8px"><i style="width:${l.length?dn/l.length*100:0}%"></i></div>${l.length?l.map(x=>`<div class="item"><button class="chk ${x.x?'on':''}" data-x="${x.id}">${x.x?'✓':''}</button><span style="border-left:4px solid ${col(x.s)};padding-left:10px;flex:1;${x.x?'text-decoration:line-through;opacity:.5':''}"><b>${esc(x.s)}</b> · ${x.t}</span><button data-r="${x.id}">🗑️</button></div>`).join(''):'<p class="sub">No sessions yet. Add one!</p>'}</div></div>`};
+B.timetable=()=>{$$('[data-d]',b=>b.onclick=()=>{td=+b.dataset.d;go()});$$('[data-x]',b=>b.onclick=()=>{const s=S.tt.find(x=>x.id==b.dataset.x);s.x=s.x?0:1;if(s.x)addXP(5);save();go()});$$('[data-r]',b=>b.onclick=()=>{S.tt=S.tt.filter(x=>x.id!=b.dataset.r);save();go()});$('#ta').onclick=()=>{const s=$('#ts').value.trim();if(!s)return $('#ts').focus();S.tt.push({id:Date.now(),d:td,t:$('#tt').value||'09:00',s,x:0});save();go()}};
+// subjects
+S.sj=S.sj||[['Maths',8,12],['Physics',5,10],['Chemistry',3,9]];
+V.subjects=()=>`<h1>My Subjects</h1><p class="sub">Add subjects and track chapter completion.</p><div class="card" style="margin-bottom:16px"><div class="row"><input id="sn" placeholder="New subject" style="flex:1;margin:0"><input id="sc" type="number" min="1" value="10" style="width:90px;margin:0" title="Chapters"><button class="btn" id="sa">Add</button></div></div><div class="grid g2">${S.sj.map((s,i)=>`<div class="card"><div class="row"><h3 style="flex:1;margin:0">${esc(s[0])}</h3><button data-sd="${i}">🗑️</button></div><p class="sub" style="margin:6px 0 0">${s[1]} of ${s[2]} chapters · ${Math.round(s[1]/s[2]*100)}%</p><div class="bar"><i style="width:${s[1]/s[2]*100}%"></i></div><div class="row" style="margin-top:14px"><button class="ghost" data-sm="${i}">−</button><button class="ghost" data-sp="${i}">+ Chapter done</button></div></div>`).join('')}</div>`;
+B.subjects=()=>{$('#sa').onclick=()=>{const n=$('#sn').value.trim();if(!n)return $('#sn').focus();S.sj.push([n,0,Math.max(1,+$('#sc').value||10)]);save();go()};$$('[data-sd]',b=>b.onclick=()=>{S.sj.splice(+b.dataset.sd,1);save();go()});$$('[data-sm]',b=>b.onclick=()=>{const s=S.sj[+b.dataset.sm];s[1]=Math.max(0,s[1]-1);save();go()});$$('[data-sp]',b=>b.onclick=()=>{const s=S.sj[+b.dataset.sp];s[1]=Math.min(s[2],s[1]+1);save();go()})};
+// flashcards
+S.fc=S.fc||[['What is Newton\'s 2nd law?','F = m × a',''],['Powerhouse of the cell?','Mitochondria',''],['Value of π (2 d.p.)?','3.14',''],['Chemical symbol for sodium?','Na',''],['Derivative of sin x?','cos x',''],['SI unit of force?','Newton (N)','']];let fi=0;
+V.flash=()=>{if(fi>=S.fc.length)fi=0;const c=S.fc[fi],n=k=>S.fc.filter(x=>x[2]===k).length;
+return`<h1>Flashcards</h1><p class="sub">Tap the card to flip, then rate yourself.</p><div class="row" style="margin-bottom:18px"><span class="tag">${S.fc.length} total</span><span class="tag" style="color:var(--ok)">${n('k')} known</span><span class="tag" style="color:#f59e0b">${n('p')} need practice</span><span class="tag" style="color:var(--bad)">${n('d')} difficult</span><span style="flex:1"></span><button class="ghost" id="sh">🔀 Shuffle</button></div>
+<div class="fc" id="fcd"><div class="fi"><div class="ff">${esc(c[0])}</div><div class="ff bk">${esc(c[1])}</div></div></div><p class="sub" style="text-align:center">Card ${fi+1} of ${S.fc.length}</p>
+<div class="row" style="justify-content:center;margin-bottom:24px"><button class="ghost" data-k="k">✅ Know it</button><button class="ghost" data-k="p">🔁 Need practice</button><button class="ghost" data-k="d">⚠️ Difficult</button></div>
+<div class="card"><h3>Add your own card</h3><input id="fq1" placeholder="Question"><input id="fa1" placeholder="Answer"><button class="btn" id="fad">Add card</button></div>`};
+B.flash=()=>{$('#fcd').onclick=()=>$('.fi').classList.toggle('fp');$$('[data-k]',b=>b.onclick=e=>{e.stopPropagation();S.fc[fi][2]=b.dataset.k;addXP(b.dataset.k==='k'?3:1);fi=(fi+1)%S.fc.length;save();go()});$('#sh').onclick=()=>{S.fc=shuf(S.fc);fi=0;save();go()};$('#fad').onclick=()=>{const q=$('#fq1').value.trim(),a=$('#fa1').value.trim();if(!q||!a)return;S.fc.push([q,a,'']);fi=S.fc.length-1;save();go()}};
+// formulas
+const FM=[['Quadratic formula','x = (−b ± √(b²−4ac)) / 2a','Maths','Roots of ax²+bx+c=0'],['Area of circle','A = πr²','Maths','r = radius'],['Pythagoras theorem','a² + b² = c²','Maths','Sides of a right triangle'],['Newton\'s 2nd law','F = m·a','Physics','Force = mass × acceleration'],['Kinetic energy','KE = ½mv²','Physics','m = mass, v = speed'],['Ohm\'s law','V = I·R','Physics','Voltage, current, resistance'],['Speed','v = d / t','Physics','Distance over time'],['Density','ρ = m / V','Chemistry','Mass per unit volume'],['Ideal gas law','PV = nRT','Chemistry','Pressure, volume, moles, temperature'],['Mean','x̄ = Σx / n','Statistics','Average of n values']].sort((a,b)=>a[0]<b[0]?-1:1);
+S.fav=S.fav||[];let fs='All',fQ='';
+const fList=()=>{const l=FM.filter(f=>(fs==='All'||f[2]===fs||(fs==='★'&&S.fav.includes(f[0])))&&(f[0]+f[1]+f[3]).toLowerCase().includes(fQ.toLowerCase()));return l.length?l.map(f=>`<div class="card"><div class="row"><b style="flex:1">${esc(f[0])}</b><span class="tag">${f[2]}</span></div><div class="fm">${esc(f[1])}</div><p class="sub" style="margin:0 0 12px">${esc(f[3])}</p><div class="row"><button class="ghost" data-cp="${esc(f[1])}">📋 Copy</button><button class="ghost" data-fv="${esc(f[0])}">${S.fav.includes(f[0])?'★ Saved':'☆ Save'}</button></div></div>`).join(''):'<p class="sub">No formulas match your search.</p>'};
+V.formula=()=>`<h1>Formula Library</h1><p class="sub">Search, filter, copy and star formulas (A–Z).</p><input id="fq" placeholder="🔍 Search formulas…" value="${esc(fQ)}"><div class="row" style="margin:4px 0 16px">${['All','★','Maths','Physics','Chemistry','Statistics'].map(s=>`<button class="chip ${s===fs?'on':''}" data-s="${s}">${s}</button>`).join('')}</div><div class="grid g2" id="fl">${fList()}</div>`;
+function bindF(){$$('[data-cp]',b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.cp);b.textContent='✅ Copied'}catch(e){b.textContent='Copy failed'}});$$('[data-fv]',b=>b.onclick=()=>{const n=b.dataset.fv;S.fav=S.fav.includes(n)?S.fav.filter(x=>x!==n):[...S.fav,n];save();$('#fl').innerHTML=fList();bindF()})}
+B.formula=()=>{$('#fq').oninput=e=>{fQ=e.target.value;$('#fl').innerHTML=fList();bindF()};$$('[data-s]',b=>b.onclick=()=>{fs=b.dataset.s;go()});bindF()};
+// focus timer
+let fT=1500,fR=false,fLen=1500;
+V.focus=()=>`<h1>Focus Timer</h1><p class="sub">Pomodoro style: work, then rest.</p><div class="card" style="text-align:center"><div class="row" style="justify-content:center"><button class="chip" data-m="1500">Focus 25</button><button class="chip" data-m="300">Break 5</button><button class="chip" data-m="2700">Deep 45</button></div><div id="ft" style="font-size:76px;font-weight:800;margin:26px 0;font-variant-numeric:tabular-nums">${fmt(fT)}</div>${fT===0?'<p style="margin-bottom:14px;font-weight:600">Session complete 🎉 Take a break!</p>':''}<div class="row" style="justify-content:center"><button class="btn" id="fs">${fR?'Pause':'Start'}</button><button class="ghost" id="fr">Reset</button></div></div>`;
+B.focus=()=>{$$('[data-m]',b=>b.onclick=()=>{fT=fLen=+b.dataset.m;fR=false;go()});$('#fs').onclick=()=>{if(fT===0)fT=1500;fR=!fR;go()};$('#fr').onclick=()=>{fT=fLen=1500;fR=false;go()};const id=setInterval(()=>{if(fR&&fT>0){fT--;$('#ft').textContent=fmt(fT);if(!fT){fR=false;addXP(20);if(fLen>=900)api('/progress/minutes',{method:'POST',json:{minutes:Math.round(fLen/60)}}).catch(()=>{});go()}}},1000);clean.push(()=>clearInterval(id))};
+// assistant (demo)
+S.ch=S.ch||[['b','Hi! I am a demo assistant with canned replies, not a real AI. Try asking about: newton, plan, quiz, focus, formula.']];
+const RP=[[/newton|force/,'Newton\'s 2nd law: F = m·a. Double the force and the acceleration doubles; double the mass and it halves.'],[/plan|timetable|schedule/,'Try 45-minute study blocks with 10-minute breaks, hardest subject first, and revise yesterday\'s notes for 10 minutes.'],[/quiz|test|exam/,'Test yourself daily: upload a PDF in PDF Daily Quiz and review wrong answers the next morning.'],[/focus|distract|pomodoro/,'Use the Focus Timer: 25 minutes on, 5 off, with your phone in another room.'],[/formula/,'Open the Formula Library to search and copy formulas, then star the ones you keep forgetting.']];
+V.ai=()=>`<h1>AI Study Assistant <span class="tag">Demo · not connected to real AI</span></h1><p class="sub"></p><div class="card"><div id="cm" style="height:380px;overflow:auto"></div><div class="row" style="margin-top:12px"><input id="ci" placeholder="Ask a study question…" style="flex:1;margin:0"><button class="btn" id="cs">Send</button></div></div>`;
+B.ai=()=>{const m=$('#cm'),r=()=>{m.innerHTML=S.ch.map(x=>`<div class="msg ${x[0]}">${esc(x[1])}</div>`).join('');m.scrollTop=m.scrollHeight},send=()=>{const i=$('#ci'),t=i.value.trim();if(!t)return;i.value='';S.ch.push(['u',t]);r();setTimeout(()=>{S.ch.push(['b',(RP.find(x=>x[0].test(t.toLowerCase()))||[0,'I only have a few canned answers in this demo. Try: newton, plan, quiz, focus, formula.'])[1]]);save();r()},600)};r();$('#cs').onclick=send;$('#ci').onkeydown=e=>{if(e.key==='Enter')send()}};
+// placeholders
+const SOON={timetable:['📅','Study Timetable'],subjects:['📚','My Subjects'],pdfs:['📄','PDF Library'],flash:['🗂️','Flashcards'],formula:['∑','Formula Library'],analytics:['📊','Analytics'],ai:['💬','AI Assistant']};
+// router
+function go(){const n=location.hash.slice(1)||'overview';if(n!==cur){clean.forEach(f=>f());clean=[];if(cur==='games')active=null;if(cur&&!goBack)hist.push(cur);goBack=false}cur=n;$('#bk').hidden=n==='overview';
+ $('#nav').innerHTML=NAV.map(x=>`<button class="nav ${x[0]===n?'on':''}" onclick="location.hash='${x[0]}';$('#side').classList.remove('open')"><i>${x[1]}</i>${x[2]}${x[3]?'<small>soon</small>':''}</button>`).join('');
+ clean.forEach(f=>f());clean=[];$('#view').innerHTML=V[n]?V[n]():`<div class="card soon"><div class="em">${(SOON[n]||['🚧'])[0]}</div><h1 style="font-size:22px;margin-top:10px">${(SOON[n]||['','Page'])[1]}</h1><p class="sub">This module is coming in the next build.</p></div>`;
+ if(n==='quiz')bindQuiz();if(n==='games'){bindGames();syncGame()}if(B[n])B[n]();wui();ui2()}
+addEventListener('hashchange',go);go();
+</script>
+</body>
+</html>
